@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="crimson"] {
+  --bg-primary: #8b1a19;
+  --bg-surface: #6e1313;
+  --bg-elevated: #7b1616;
+  --bg-recessed: #4f0c0c;
+  --bg-overlay: rgba(45, 7, 7, 0.88);
+  --text-primary: #f7f0e2;
+  --text-secondary: #eadbc3;
+  --text-muted: #dfc9aa;
+  --text-inverse: #240808;
+  --border-subtle: rgba(247, 240, 226, 0.22);
+  --border-strong: rgba(247, 240, 226, 0.54);
+  --accent-signal: #f29a2e;
+  --accent-signal-ink: #230807;
+  --halftone-light: #f4e8d1;
+  --halftone-mid: #dcc5a5;
+  --halftone-shadow: #580d0d;
+  --halftone-void: #8b1a19;
+  --focus-ring: #f29a2e;
+}
+
+[data-theme="parchment"] {
+  --bg-primary: #f5efe4;
+  --bg-surface: #eae0ce;
+  --bg-elevated: #efe7d8;
+  --bg-recessed: #ddd0b8;
+  --bg-overlay: rgba(26, 15, 14, 0.82);
+  --text-primary: #1e1110;
+  --text-secondary: #452927;
+  --text-muted: #633b38;
+  --text-inverse: #f7f0e2;
+  --border-subtle: rgba(30, 17, 16, 0.2);
+  --border-strong: rgba(30, 17, 16, 0.55);
+  --accent-signal: #8b1a19;
+  --accent-signal-ink: #f7f0e2;
+  --halftone-light: #f5efe4;
+  --halftone-mid: #8b1a19;
+  --halftone-shadow: #351110;
+  --halftone-void: #eae0ce;
+  --focus-ring: #8b1a19;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  /* Antislop R-39: Every enabled interactive control shows pointer cursor */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Antislop R-32: Clearly visible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent-signal);
+    color: var(--accent-signal-ink);
+  }
+
+  /* Bilah gulir editorial khusus agar menyatu dengan tema Merah Oksida & Kertas Arsip */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) var(--bg-recessed);
+  }
+
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background-color: var(--bg-recessed);
+    border: 1px solid var(--border-subtle);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border: 1px solid var(--bg-recessed);
+    border-radius: 0px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--accent-signal);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background-color: var(--bg-recessed);
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Menyembunyikan bilah bawaan OS pada kontainer yang menggunakan Rel Gulir Arsip kustom */
+.archival-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.archival-scroll-hidden::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.font-editorial-serif {
+  font-family: var(--font-serif), Georgia, Cambria, serif;
+}
+
+.font-editorial-sans {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-archival-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle paper fiber warmth without decorative grid lines (R-07) */
+.paper-grain-surface {
+  background-image: radial-gradient(
+    rgba(247, 240, 226, 0.035) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Antislop R-39: Respect reduced motion across all transitions and animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
