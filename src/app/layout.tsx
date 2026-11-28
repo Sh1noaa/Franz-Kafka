@@ -46,6 +46,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Razief Afkar Rusli" }],
   creator: "Razief Afkar Rusli",
   publisher: "Razief Afkar Rusli",
+  verification: {
+    google: "bM9GN2BDPy7vHCP-09xzjfVqQw-_PVlGPbt4H33-AF4",
+  },
   robots: {
     index: true,
     follow: true,
