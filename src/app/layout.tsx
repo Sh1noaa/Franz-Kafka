@@ -28,6 +28,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://franzkafka-three.vercel.app"),
   title: "Franz Kafka: Monografi Filosofis & Arsip Praha | Karya Razief Afkar Rusli",
   description:
     "Arsip monografi filosofis Franz Kafka (1883 sampai 1924) oleh Razief Afkar Rusli: kehidupan ganda Praha, berkas asuransi kecelakaan kerja, 22 karya sastra, 109 aforisme Zürau, surat, peta Praha, kronologi, dan glosarium istilah Jerman.",
@@ -59,6 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
+    url: "https://franzkafka-three.vercel.app",
     title: "Franz Kafka: Monografi Filosofis & Arsip Praha | Razief Afkar Rusli",
     description:
       "Arsip monografi filosofis Franz Kafka oleh Razief Afkar Rusli: 22 karya, 109 Aforisme Zürau, 28 surat historis, peta Praha, kronologi, dan mesin halftone interaktif.",
@@ -76,6 +78,7 @@ export const metadata: Metadata = {
 const JSON_LD_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  url: "https://franzkafka-three.vercel.app",
   name: "Franz Kafka: Monografi Filosofis & Arsip Praha",
   description:
     "Arsip monografi filosofis Franz Kafka (1883 sampai 1924) yang dirancang dan disusun oleh Razief Afkar Rusli.",
